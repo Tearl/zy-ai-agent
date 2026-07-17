@@ -1,0 +1,19 @@
+### model
+model_name_or_path: models/Qwen3-8B
+adapter_name_or_path: customer-service-qlora/outputs/qwen3-8b/customer-service/qlora
+template: qwen3_nothink
+finetuning_type: lora
+trust_remote_code: true
+
+### quantization
+quantization_bit: 4
+quantization_method: bnb
+quantization_type: nf4
+double_quantization: true
+flash_attn: sdpa
+
+### inference
+infer_backend: huggingface
+do_sample: false
+temperature: 0.1
+max_new_tokens: 512

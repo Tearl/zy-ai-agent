@@ -1,0 +1,10 @@
+{
+    "source_format":  "openai_messages",
+    "target_format":  "llamafactory_sharegpt",
+    "train_samples":  128,
+    "validation_samples":  32,
+    "train_tool_samples":  36,
+    "validation_tool_samples":  12,
+    "tool_call_role":  "function_call",
+    "tool_result_role":  "observation"
+}

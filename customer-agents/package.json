@@ -1,0 +1,29 @@
+{
+  "name": "customer-agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "start": "mastra start",
+    "typecheck": "tsc --noEmit",
+    "test:provider": "tsx scripts/test-provider.ts",
+    "test:tools": "tsx scripts/test-tools.ts",
+    "test:agent-tools": "tsx scripts/test-agent-tools.ts",
+    "test:http": "tsx scripts/test-http.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "latest",
+    "@mastra/core": "latest",
+    "@mastra/libsql": "^1.16.0",
+    "@mastra/memory": "^1.23.0",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "mastra": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

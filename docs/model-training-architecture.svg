@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Qwen3-8B 智能客服 QLoRA 模型训练架构图</title>
+  <desc id="desc">从客服业务素材、训练数据、LLaMA-Factory、Qwen3-8B 基座模型，到 QLoRA 微调、LoRA Adapter、本地推理服务和 Mastra Agent 的训练与集成链路。</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe9f6"/>
+      <stop offset="47%" stop-color="#f8eed2"/>
+      <stop offset="100%" stop-color="#d8e8c6"/>
+    </linearGradient>
+
+    <linearGradient id="cardWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="100%" stop-color="#f1dca7"/>
+    </linearGradient>
+
+    <linearGradient id="cardCool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef8e8"/>
+      <stop offset="100%" stop-color="#c8dfa8"/>
+    </linearGradient>
+
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1fbff"/>
+      <stop offset="100%" stop-color="#c7dfea"/>
+    </linearGradient>
+
+    <linearGradient id="cardRose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff2df"/>
+      <stop offset="100%" stop-color="#ecc3a2"/>
+    </linearGradient>
+
+    <filter id="paper" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="17" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feBlend in="SourceGraphic" in2="mono" mode="multiply"/>
+    </filter>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#6f5b35" flood-opacity="0.18"/>
+    </filter>
+
+    <filter id="inkWobble" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="turb"/>
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="1.4"/>
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M1,1 L11,6 L1,11 Q4,6 1,1" fill="#8b6c36"/>
+    </marker>
+
+    <style>
+      .title {
+        font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: 0;
+        fill: #34463c;
+      }
+
+      .subtitle {
+        font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+        font-size: 20px;
+        fill: #5a6c5f;
+      }
+
+      .card-title {
+        font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+        fill: #32443c;
+      }
+
+      .card-line {
+        font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+        font-size: 18px;
+        fill: #35433d;
+      }
+
+      .small {
+        font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+        font-size: 15px;
+        fill: #5b675f;
+      }
+
+      .note {
+        font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        fill: #4d412d;
+      }
+
+      .ink {
+        stroke: #61523a;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .thin-ink {
+        stroke: #61523a;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .flow {
+        fill: none;
+        stroke: #8b6c36;
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        marker-end: url(#arrow);
+        filter: url(#inkWobble);
+      }
+
+      .spark {
+        fill: #f4bc4d;
+        stroke: #9a7330;
+        stroke-width: 1.4;
+      }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="#fff7df" opacity="0.25" filter="url(#paper)"/>
+
+  <g opacity="0.42">
+    <path d="M-50 700 C120 655 260 680 410 640 C610 586 720 635 900 590 C1080 544 1220 588 1410 536 C1520 507 1630 520 1690 485 L1690 920 L-50 920 Z" fill="#9fc279"/>
+    <path d="M-70 760 C160 720 260 758 470 710 C680 662 820 708 1015 665 C1200 624 1390 645 1670 590 L1670 920 L-70 920 Z" fill="#7fa968"/>
+    <path d="M-50 820 C180 784 390 806 610 770 C850 731 1100 770 1320 725 C1470 696 1580 707 1660 690 L1660 920 L-50 920 Z" fill="#668f5d"/>
+  </g>
+
+  <g opacity="0.65" filter="url(#inkWobble)">
+    <path d="M114 113 C142 78 197 84 211 122 C241 112 283 128 285 159 C247 172 174 171 124 163 C95 158 92 137 114 113 Z" fill="#f7fbf3" stroke="#b7c8b4" stroke-width="3"/>
+    <path d="M1280 94 C1303 66 1356 67 1372 103 C1410 94 1454 116 1458 148 C1410 162 1327 162 1277 150 C1250 143 1257 115 1280 94 Z" fill="#f7fbf3" stroke="#b7c8b4" stroke-width="3"/>
+    <path d="M740 96 C766 66 824 67 839 103 C877 91 918 112 923 144 C879 158 797 158 745 147 C716 140 719 118 740 96 Z" fill="#f7fbf3" stroke="#b7c8b4" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(0, 0)">
+    <text x="80" y="72" class="title">Qwen3-8B 智能客服 QLoRA 模型训练架构图</text>
+    <text x="82" y="108" class="subtitle">从业务知识与工具样本出发，经过 LLaMA-Factory 微调，再接入本地 HTTP API 与 Mastra Agent。</text>
+  </g>
+
+  <g class="flow-lines">
+    <path class="flow" d="M360 305 C388 300 410 300 435 300"/>
+    <path class="flow" d="M740 305 C768 300 790 300 815 300"/>
+    <path class="flow" d="M1015 420 C1016 466 925 472 790 514 C660 554 543 560 360 570"/>
+    <path class="flow" d="M1315 420 C1306 478 1215 490 1110 516 C985 546 860 555 740 570"/>
+    <path class="flow" d="M360 660 C388 656 410 656 435 656"/>
+    <path class="flow" d="M740 660 C768 656 790 656 815 656"/>
+    <path class="flow" d="M1120 660 C1148 656 1170 656 1195 656"/>
+  </g>
+
+  <g transform="translate(80 175)" filter="url(#softShadow)">
+    <path d="M10 8 C88 -2 226 2 303 11 C318 48 318 187 306 236 C238 252 87 251 13 238 C-1 179 0 70 10 8 Z" fill="url(#cardWarm)" class="ink"/>
+    <circle cx="266" cy="58" r="33" fill="#e9b86e" class="thin-ink"/>
+    <path d="M248 61 C257 42 284 40 289 62 C277 76 261 75 248 61 Z" fill="#fff5d6" class="thin-ink"/>
+    <text x="28" y="48" class="card-title">客服业务素材</text>
+    <text x="30" y="92" class="card-line">System Prompt</text>
+    <text x="30" y="126" class="card-line">RAG 知识库</text>
+    <text x="30" y="160" class="card-line">Tools JSON</text>
+    <text x="30" y="194" class="card-line">Mock 后台接口</text>
+    <path d="M218 126 C244 122 265 138 271 162 C249 175 218 165 209 143 Z" fill="#a8c982" class="thin-ink"/>
+  </g>
+
+  <g transform="translate(450 175)" filter="url(#softShadow)">
+    <path d="M12 9 C100 -4 238 2 302 13 C315 66 318 186 305 237 C226 250 87 249 13 238 C1 178 -2 64 12 9 Z" fill="url(#cardBlue)" class="ink"/>
+    <path d="M226 54 C246 35 283 38 293 66 L293 98 C269 111 229 108 212 90 Z" fill="#b8d8e7" class="thin-ink"/>
+    <path d="M212 66 C232 82 276 84 293 66" fill="none" class="thin-ink"/>
+    <text x="28" y="48" class="card-title">训练数据</text>
+    <text x="30" y="91" class="card-line">data/customer_service</text>
+    <text x="30" y="125" class="card-line">train 128</text>
+    <text x="30" y="159" class="card-line">validation 32</text>
+    <text x="30" y="193" class="card-line">ShareGPT 工具调用格式</text>
+    <text x="30" y="222" class="small">human → function_call → observation → gpt</text>
+  </g>
+
+  <g transform="translate(820 175)" filter="url(#softShadow)">
+    <path d="M11 8 C91 0 235 -2 304 12 C318 67 316 188 305 238 C242 253 78 248 13 239 C-1 174 -2 65 11 8 Z" fill="url(#cardCool)" class="ink"/>
+    <path d="M230 76 L260 47 L293 77 L284 119 L238 121 Z" fill="#c6b47f" class="thin-ink"/>
+    <path d="M249 120 L249 151 M274 119 L274 151 M239 151 L284 151" fill="none" class="thin-ink"/>
+    <text x="28" y="48" class="card-title">训练框架</text>
+    <text x="30" y="92" class="card-line">LLaMA-Factory</text>
+    <text x="30" y="126" class="card-line">customer-service-qlora</text>
+    <text x="30" y="160" class="card-line">qwen3_nothink 模板</text>
+    <text x="30" y="194" class="card-line">train_on_prompt=false</text>
+  </g>
+
+  <g transform="translate(1190 175)" filter="url(#softShadow)">
+    <path d="M10 9 C93 -2 235 1 304 12 C318 64 318 188 306 238 C235 252 82 249 13 238 C-2 175 -1 67 10 9 Z" fill="url(#cardRose)" class="ink"/>
+    <path d="M222 69 L256 33 L290 69 L276 120 L236 120 Z" fill="#8fd2e3" class="thin-ink"/>
+    <path d="M256 33 L256 120 M222 69 L290 69" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+    <text x="28" y="48" class="card-title">基座模型</text>
+    <text x="30" y="92" class="card-line">Qwen/Qwen3-8B</text>
+    <text x="30" y="126" class="card-line">models/Qwen3-8B</text>
+    <text x="30" y="160" class="card-line">4-bit 加载验证</text>
+    <text x="30" y="194" class="card-line">中文客服能力底座</text>
+  </g>
+
+  <g transform="translate(80 530)" filter="url(#softShadow)">
+    <path d="M11 8 C95 -1 233 0 304 12 C317 64 318 187 305 238 C232 250 83 250 13 239 C-1 178 -2 65 11 8 Z" fill="url(#cardCool)" class="ink"/>
+    <circle cx="250" cy="86" r="39" fill="#f2c85c" class="thin-ink"/>
+    <circle cx="250" cy="86" r="18" fill="#fff5c2" class="thin-ink"/>
+    <path d="M250 38 L250 57 M250 115 L250 136 M202 86 L222 86 M279 86 L299 86 M216 52 L230 66 M270 106 L284 120 M216 120 L230 106 M270 66 L284 52" class="thin-ink"/>
+    <text x="28" y="48" class="card-title">QLoRA 微调</text>
+    <text x="30" y="92" class="card-line">4-bit NF4 + double quant</text>
+    <text x="30" y="126" class="card-line">LoRA r=16 / alpha=32</text>
+    <text x="30" y="160" class="card-line">BF16 / TF32</text>
+    <text x="30" y="194" class="card-line">3 epochs / 48 steps</text>
+    <text x="30" y="222" class="small">只训练约 0.53% 参数</text>
+  </g>
+
+  <g transform="translate(450 530)" filter="url(#softShadow)">
+    <path d="M12 8 C91 -3 235 0 302 12 C317 63 318 187 305 237 C231 252 86 249 13 238 C-2 179 0 67 12 8 Z" fill="url(#cardWarm)" class="ink"/>
+    <path d="M215 89 L232 56 L291 56 L306 89 L291 143 L226 143 Z" fill="#d7a65b" class="thin-ink"/>
+    <path d="M215 89 L306 89 M232 56 C245 75 276 75 291 56" fill="none" class="thin-ink"/>
+    <text x="28" y="48" class="card-title">训练产物</text>
+    <text x="30" y="92" class="card-line">LoRA Adapter</text>
+    <text x="30" y="126" class="card-line">adapter_model.safetensors</text>
+    <text x="30" y="160" class="card-line">约 166.6 MiB</text>
+    <text x="30" y="194" class="card-line">eval loss 1.3052</text>
+    <text x="30" y="222" class="small">outputs/qwen3-8b/customer-service/qlora</text>
+  </g>
+
+  <g transform="translate(820 530)" filter="url(#softShadow)">
+    <path d="M11 8 C99 -2 236 1 304 12 C318 66 316 186 306 238 C232 252 79 250 13 239 C-2 178 -2 66 11 8 Z" fill="url(#cardBlue)" class="ink"/>
+    <path d="M223 65 L288 65 C301 65 307 74 307 86 L307 137 C307 150 300 157 287 157 L222 157 C209 157 203 150 203 137 L203 86 C203 74 210 65 223 65 Z" fill="#b2d2e3" class="thin-ink"/>
+    <path d="M216 94 L294 94 M216 121 L294 121 M235 80 L235 143 M274 80 L274 143" fill="none" class="thin-ink"/>
+    <text x="28" y="48" class="card-title">本地推理服务</text>
+    <text x="30" y="92" class="card-line">基座模型 + Adapter</text>
+    <text x="30" y="126" class="card-line">FastAPI / PyTorch</text>
+    <text x="30" y="160" class="card-line">OpenAI 兼容接口</text>
+    <text x="30" y="194" class="card-line">http://127.0.0.1:8000/v1</text>
+  </g>
+
+  <g transform="translate(1190 530)" filter="url(#softShadow)">
+    <path d="M11 8 C93 -3 235 0 304 12 C317 65 318 187 305 238 C233 251 83 250 14 239 C-1 178 -2 65 11 8 Z" fill="url(#cardRose)" class="ink"/>
+    <path d="M218 72 L292 72 C303 72 310 80 310 91 L310 144 C310 156 303 163 291 163 L217 163 C205 163 198 156 198 144 L198 91 C198 80 206 72 218 72 Z" fill="#f4d1b3" class="thin-ink"/>
+    <path d="M211 91 L297 91 M222 111 L282 111 M222 132 L271 132" fill="none" class="thin-ink"/>
+    <circle cx="202" cy="176" r="15" fill="#9fbd7c" class="thin-ink"/>
+    <circle cx="304" cy="176" r="15" fill="#9fbd7c" class="thin-ink"/>
+    <text x="28" y="48" class="card-title">Agent 调用</text>
+    <text x="30" y="92" class="card-line">Mastra Agent</text>
+    <text x="30" y="126" class="card-line">工具调用</text>
+    <text x="30" y="160" class="card-line">网页测试 / Studio</text>
+    <text x="30" y="194" class="card-line">客服对话闭环验证</text>
+  </g>
+
+  <g opacity="0.95">
+    <path d="M238 820 C514 803 839 802 1160 821 C1245 826 1325 825 1392 818 C1410 849 1408 872 1388 888 C1079 872 699 873 221 889 C203 868 204 838 238 820 Z" fill="#ffe9a6" class="ink" filter="url(#softShadow)"/>
+    <text x="300" y="862" class="note">注意：训练产物是 LoRA Adapter，推理时需要「Qwen3-8B 基座模型 + Adapter」一起加载，Adapter 不能单独运行。</text>
+  </g>
+
+  <g opacity="0.88">
+    <path class="spark" d="M390 232 L397 247 L413 250 L400 260 L403 276 L390 267 L376 276 L380 260 L366 250 L383 247 Z"/>
+    <path class="spark" d="M775 247 L780 258 L792 260 L782 268 L785 280 L775 273 L764 280 L767 268 L757 260 L770 258 Z"/>
+    <path class="spark" d="M1145 506 L1151 519 L1166 522 L1154 531 L1157 546 L1145 538 L1132 546 L1135 531 L1123 522 L1138 519 Z"/>
+    <path class="spark" d="M1132 688 L1137 700 L1150 702 L1139 710 L1142 724 L1132 716 L1120 724 L1123 710 L1112 702 L1126 700 Z"/>
+    <circle cx="1032" cy="498" r="5" fill="#f6ce63"/>
+    <circle cx="930" cy="510" r="4" fill="#f6ce63"/>
+    <circle cx="635" cy="518" r="4.5" fill="#f6ce63"/>
+    <circle cx="420" cy="570" r="4" fill="#f6ce63"/>
+  </g>
+</svg>

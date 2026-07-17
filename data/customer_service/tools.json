@@ -1,0 +1,177 @@
+[
+    {
+        "type":  "function",
+        "function":  {
+                         "name":  "query_order",
+                         "description":  "根据订单号查询当前订单状态、商品摘要和可执行操作。",
+                         "parameters":  {
+                                            "type":  "object",
+                                            "properties":  {
+                                                               "order_no":  {
+                                                                                "type":  "string",
+                                                                                "description":  "用户本人订单号。"
+                                                                            }
+                                                           },
+                                            "required":  [
+                                                             "order_no"
+                                                         ],
+                                            "additionalProperties":  false
+                                        }
+                     }
+    },
+    {
+        "type":  "function",
+        "function":  {
+                         "name":  "query_logistics",
+                         "description":  "根据订单号查询承运商、物流节点和预计送达时间。",
+                         "parameters":  {
+                                            "type":  "object",
+                                            "properties":  {
+                                                               "order_no":  {
+                                                                                "type":  "string",
+                                                                                "description":  "用户本人订单号。"
+                                                                            }
+                                                           },
+                                            "required":  [
+                                                             "order_no"
+                                                         ],
+                                            "additionalProperties":  false
+                                        }
+                     }
+    },
+    {
+        "type":  "function",
+        "function":  {
+                         "name":  "query_inventory",
+                         "description":  "查询指定 SKU 在指定地区的实时可售库存。",
+                         "parameters":  {
+                                            "type":  "object",
+                                            "properties":  {
+                                                               "region":  {
+                                                                              "type":  "string",
+                                                                              "description":  "收货省市。"
+                                                                          },
+                                                               "sku_id":  {
+                                                                              "type":  "string",
+                                                                              "description":  "商品 SKU 标识。"
+                                                                          }
+                                                           },
+                                            "required":  [
+                                                             "sku_id",
+                                                             "region"
+                                                         ],
+                                            "additionalProperties":  false
+                                        }
+                     }
+    },
+    {
+        "type":  "function",
+        "function":  {
+                         "name":  "query_after_sales",
+                         "description":  "查询售后申请的审核、退款或退货进度。",
+                         "parameters":  {
+                                            "type":  "object",
+                                            "properties":  {
+                                                               "service_no":  {
+                                                                                  "type":  "string",
+                                                                                  "description":  "售后单号。"
+                                                                              }
+                                                           },
+                                            "required":  [
+                                                             "service_no"
+                                                         ],
+                                            "additionalProperties":  false
+                                        }
+                     }
+    },
+    {
+        "type":  "function",
+        "function":  {
+                         "name":  "create_after_sales_request",
+                         "description":  "在用户明确确认后创建退款、退货或换货申请。",
+                         "parameters":  {
+                                            "type":  "object",
+                                            "properties":  {
+                                                               "order_no":  {
+                                                                                "type":  "string",
+                                                                                "description":  "用户本人订单号。"
+                                                                            },
+                                                               "request_type":  {
+                                                                                    "type":  "string",
+                                                                                    "enum":  [
+                                                                                                 "refund_only",
+                                                                                                 "return_refund",
+                                                                                                 "exchange"
+                                                                                             ],
+                                                                                    "description":  "售后类型。"
+                                                                                },
+                                                               "reason":  {
+                                                                              "type":  "string",
+                                                                              "description":  "用户确认的申请原因。"
+                                                                          }
+                                                           },
+                                            "required":  [
+                                                             "order_no",
+                                                             "request_type",
+                                                             "reason"
+                                                         ],
+                                            "additionalProperties":  false
+                                        }
+                     }
+    },
+    {
+        "type":  "function",
+        "function":  {
+                         "name":  "cancel_order",
+                         "description":  "在用户明确确认后取消尚可取消的订单。",
+                         "parameters":  {
+                                            "type":  "object",
+                                            "properties":  {
+                                                               "confirmed":  {
+                                                                                 "type":  "boolean",
+                                                                                 "const":  true,
+                                                                                 "description":  "用户是否已经明确确认取消。"
+                                                                             },
+                                                               "order_no":  {
+                                                                                "type":  "string",
+                                                                                "description":  "用户本人订单号。"
+                                                                            }
+                                                           },
+                                            "required":  [
+                                                             "order_no",
+                                                             "confirmed"
+                                                         ],
+                                            "additionalProperties":  false
+                                        }
+                     }
+    },
+    {
+        "type":  "function",
+        "function":  {
+                         "name":  "transfer_to_human",
+                         "description":  "创建人工客服转接会话。",
+                         "parameters":  {
+                                            "type":  "object",
+                                            "properties":  {
+                                                               "reason":  {
+                                                                              "type":  "string",
+                                                                              "description":  "转人工原因摘要。"
+                                                                          },
+                                                               "urgency":  {
+                                                                               "type":  "string",
+                                                                               "enum":  [
+                                                                                            "normal",
+                                                                                            "urgent"
+                                                                                        ],
+                                                                               "description":  "紧急程度。"
+                                                                           }
+                                                           },
+                                            "required":  [
+                                                             "reason",
+                                                             "urgency"
+                                                         ],
+                                            "additionalProperties":  false
+                                        }
+                     }
+    }
+]

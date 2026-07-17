@@ -1,0 +1,20 @@
+{
+    "generated_at":  "2026-07-16T23:20:45-04:00",
+    "dataset_type":  "synthetic_starter",
+    "base_model":  "Qwen/Qwen3-8B",
+    "format":  "llamafactory_sharegpt_tool_use_jsonl",
+    "train_samples":  128,
+    "validation_samples":  32,
+    "train_by_task":  {
+                          "dialogue":  52,
+                          "rag_grounded":  40,
+                          "tool_calling":  36
+                      },
+    "validation_by_task":  {
+                               "dialogue":  12,
+                               "rag_grounded":  8,
+                               "tool_calling":  12
+                           },
+    "contains_reasoning_traces":  false,
+    "scenario_level_split":  true
+}

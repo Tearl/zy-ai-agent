@@ -1,0 +1,11 @@
+node_modules/
+.mastra/
+.env
+.downloads/
+.tools/
+.npm-cache/
+.cache/
+dist/
+*.log
+data/*.db
+data/*.db-*

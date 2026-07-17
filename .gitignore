@@ -1,0 +1,36 @@
+# JavaScript dependencies and local runtimes
+node_modules/
+.tools/
+.npm-cache/
+
+# Python environments and caches
+python311/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded installers and archives
+.downloads/
+downloads/
+
+# Generated caches, logs, and build output
+.cache/
+cache/
+logs/
+dist/
+build/
+
+# Local secrets and editor/OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Large local model and training artifacts
+models/
+customer-service-qlora/outputs/
