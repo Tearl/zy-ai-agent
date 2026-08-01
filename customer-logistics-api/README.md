@@ -1,5 +1,7 @@
 # Customer Logistics Mock API
 
+> 📖 完整系统架构、所有服务端口与启动清单见 [../docs/SYSTEM_RUNBOOK.md](../docs/SYSTEM_RUNBOOK.md)。
+
 用于本地客服 Agent 工具调用测试的 FastAPI Mock 后台，数据只保存在进程内存中，重启后恢复初始状态。
 
 ## 启动

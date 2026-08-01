@@ -29,7 +29,7 @@ export const customerServiceChatRoute = registerApiRoute(
         return c.json(
           {
             error: 'invalid_request',
-            message: '请求体必须是合法的 JSON。',
+            message: '要求內容必須是合法的 JSON。',
           },
           400,
         );
@@ -41,7 +41,7 @@ export const customerServiceChatRoute = registerApiRoute(
         return c.json(
           {
             error: 'invalid_request',
-            message: '请提供长度为 1 到 8000 个字符的 message。',
+            message: '請提供長度為 1 到 8000 個字元的 message。',
           },
           400,
         );
@@ -68,7 +68,7 @@ export const customerServiceChatRoute = registerApiRoute(
         return c.json(
           {
             error: 'model_unavailable',
-            message: '本地客服模型暂时不可用，请稍后重试。',
+            message: 'AI 客服小語目前暫時無法回應，請稍後再試。',
           },
           503,
         );

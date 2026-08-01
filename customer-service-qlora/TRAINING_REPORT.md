@@ -1,65 +1,42 @@
-# Qwen3-8B 客服 QLoRA 训练报告
+# Qwen3-32B 客服 FSDP QLoRA 训练报告
 
-训练完成时间：2026-07-17
+状态：尚未在云实例完成正式训练。
 
-## 环境
+本文件不沿用旧模型的显存、耗时和损失数据。运行双卡冒烟训练与正式训练后，应记录真实结果。
 
-- GPU：NVIDIA GeForce RTX 5080，16 GB，compute capability 12.0
-- Python：3.11.9（项目内独立安装）
-- PyTorch：2.13.0+cu130
-- CUDA runtime：13.0
-- LLaMA-Factory：0.9.6.dev0
-- Transformers：5.8.0
-- bitsandbytes：0.49.2
-- BF16：可用
+## 目标配置
 
-`pip check` 结果：`No broken requirements found.`
+| 项目 | 配置 |
+| --- | --- |
+| 基座模型 | `Qwen/Qwen3-32B` |
+| GPU | 2 × 32GB NVIDIA GPU |
+| 分布式方式 | FSDP `FULL_SHARD` |
+| 微调方式 | QLoRA，bitsandbytes NF4 4-bit |
+| LoRA rank / alpha | 16 / 32 |
+| 最大长度 | 2048 |
+| 每卡 batch | 1 |
+| 梯度累积 | 4 |
+| 有效 batch | 8 |
+| 训练数据 | 2048 条（对话 640 / RAG 512 / 工具 896） |
+| 验证数据 | 256 条（对话 80 / RAG 64 / 工具 112） |
 
-## 4-bit 加载验证
+## 冒烟训练验收
 
-- 模型类：`Qwen3ForCausalLM`
-- 量化：NF4 4-bit + double quantization
-- `is_loaded_in_4bit`：`True`
-- 模型内存占用：约 5.55 GiB
-- GPU 分配显存：约 5.67 GiB
+- [ ] 两张 GPU 均被识别
+- [ ] 两个 FSDP rank 均成功初始化
+- [ ] Qwen3-32B 以 NF4 4-bit 加载
+- [ ] 3 个优化步骤无 OOM/NaN
+- [ ] smoke Adapter 成功保存到云存储
+- [ ] 训练进程正常退出
 
-## 数据与训练
+## 正式训练结果
 
-- 训练集：128 条
-- 验证集：32 条
-- 模板：`qwen3_nothink`
-- LoRA rank / alpha：16 / 32
-- 可训练参数：43,646,976（约 0.53%）
-- 有效 batch size：8
-- epoch：3
-- 优化步骤：48
-- 训练耗时：261.58 秒（不含数据预处理和模型加载）
-- 观察到的训练峰值显存：约 15.4 GiB
+训练完成后填写：
 
-## 指标
-
-| Epoch | Eval loss |
-| ---: | ---: |
-| 1 | 1.4708 |
-| 2 | 1.3142 |
-| 3 | 1.3052 |
-
-最终训练 loss：`1.4224`
-
-## 输出
-
-- 最终 adapter：`outputs/qwen3-8b/customer-service/qlora/adapter_model.safetensors`
-- 训练状态：`outputs/qwen3-8b/customer-service/qlora/trainer_state.json`
-- 训练指标：`outputs/qwen3-8b/customer-service/qlora/train_results.json`
-- 验证指标：`outputs/qwen3-8b/customer-service/qlora/eval_results.json`
-- 训练日志：`logs/train.log`
-- 损失曲线：`outputs/qwen3-8b/customer-service/qlora/training_loss.png`
-- 验证损失曲线：`outputs/qwen3-8b/customer-service/qlora/training_eval_loss.png`
-
-## 复现命令
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\customer-service-qlora\verify_environment.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\customer-service-qlora\train_smoke.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\customer-service-qlora\train_full.ps1
-```
+- 环境版本：待填写
+- GPU 峰值显存：待填写
+- 训练耗时：待填写
+- 训练 loss：待填写
+- eval loss：待填写
+- Adapter 路径：`$CLOUD_STORAGE_ROOT/outputs/qwen3-32b/customer-service/qlora`
+- 业务评测结果：待填写

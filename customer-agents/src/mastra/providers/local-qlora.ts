@@ -127,7 +127,7 @@ export const qloraConfig = {
     process.env.QLORA_BASE_URL ?? 'http://127.0.0.1:8000/v1',
   ),
   modelId:
-    process.env.QLORA_MODEL ?? 'customer-service-qwen3-8b-qlora',
+    process.env.QLORA_MODEL ?? 'customer-service-qwen3-32b-qlora',
   apiKey: process.env.QLORA_API_KEY ?? 'local',
 } as const;
 

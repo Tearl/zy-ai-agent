@@ -1,6 +1,6 @@
 const baseUrl = process.env.MASTRA_BASE_URL ?? 'http://127.0.0.1:4111';
 const message =
-  process.env.TEST_MESSAGE ?? '客服向我要短信验证码，我应该给吗？';
+  process.env.TEST_MESSAGE ?? '客服跟我要簡訊驗證碼，這可以給嗎？';
 
 const response = await fetch(`${baseUrl}/custom/customer-service/chat`, {
   method: 'POST',

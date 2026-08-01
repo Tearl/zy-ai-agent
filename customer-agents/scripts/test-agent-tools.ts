@@ -4,7 +4,7 @@ import { checkQloraHealth } from '../src/mastra/providers/local-qlora.js';
 await checkQloraHealth();
 
 const result = await customerServiceAgent.generate(
-  '请查询订单 ORD20260001 的最新物流进度和预计送达时间。',
+  '請查詢訂單 ORD20260001 的最新物流進度和預計送達時間。',
   { maxSteps: 4 },
 );
 const resultWithSteps = result as typeof result & {

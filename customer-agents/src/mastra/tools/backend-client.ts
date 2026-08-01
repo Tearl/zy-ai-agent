@@ -52,7 +52,7 @@ export async function callBackend<T>(
               ? detail.message
               : typeof detail === 'string'
                 ? detail
-                : '后台接口调用失败。',
+                : '後端介面呼叫失敗。',
           status: response.status,
         },
       };
@@ -63,7 +63,7 @@ export async function callBackend<T>(
         success: false,
         error: {
           code: 'INVALID_BACKEND_RESPONSE',
-          message: '后台接口返回了无法识别的数据。',
+          message: '後端介面回傳了無法識別的資料。',
         },
       };
     }
@@ -75,8 +75,8 @@ export async function callBackend<T>(
       error: {
         code: aborted ? 'BACKEND_TIMEOUT' : 'BACKEND_UNAVAILABLE',
         message: aborted
-          ? '后台接口响应超时，请稍后重试。'
-          : '后台接口暂时不可用，请稍后重试或转人工客服。',
+          ? '後端介面回應逾時，請稍後再試。'
+          : '後端介面暫時無法使用，請稍後再試或轉接專人客服。',
       },
     };
   } finally {

@@ -17,8 +17,8 @@ const toolResultSchema = z.object({
 
 export const queryOrderTool = createTool({
   id: 'query_order',
-  description: '根据订单号查询当前订单状态、商品摘要和可执行操作。',
-  inputSchema: z.object({ order_no: z.string().describe('用户本人订单号。') }),
+  description: '依據訂單編號查詢目前訂單狀態、商品摘要與可執行操作。',
+  inputSchema: z.object({ order_no: z.string().describe('使用者本人的訂單編號。') }),
   outputSchema: toolResultSchema,
   execute: async (context, { abortSignal }) =>
     callBackend(`/api/orders/${encodeURIComponent(context.order_no)}`, {}, abortSignal),
@@ -26,8 +26,8 @@ export const queryOrderTool = createTool({
 
 export const queryLogisticsTool = createTool({
   id: 'query_logistics',
-  description: '根据订单号查询承运商、物流节点和预计送达时间。',
-  inputSchema: z.object({ order_no: z.string().describe('用户本人订单号。') }),
+  description: '依據訂單編號查詢物流業者、配送節點與預計送達時間。',
+  inputSchema: z.object({ order_no: z.string().describe('使用者本人的訂單編號。') }),
   outputSchema: toolResultSchema,
   execute: async (context, { abortSignal }) =>
     callBackend(`/api/orders/${encodeURIComponent(context.order_no)}/logistics`, {}, abortSignal),
@@ -35,10 +35,10 @@ export const queryLogisticsTool = createTool({
 
 export const queryInventoryTool = createTool({
   id: 'query_inventory',
-  description: '查询指定 SKU 在指定地区的实时可售库存。',
+  description: '查詢指定 SKU 在指定地區的即時可售庫存。',
   inputSchema: z.object({
-    sku_id: z.string().describe('商品 SKU 标识。'),
-    region: z.string().describe('收货省市。'),
+    sku_id: z.string().describe('商品 SKU 識別碼。'),
+    region: z.string().describe('收件縣市。'),
   }),
   outputSchema: toolResultSchema,
   execute: async (context, { abortSignal }) =>
@@ -51,8 +51,8 @@ export const queryInventoryTool = createTool({
 
 export const queryAfterSalesTool = createTool({
   id: 'query_after_sales',
-  description: '查询售后申请的审核、退款或退货进度。',
-  inputSchema: z.object({ service_no: z.string().describe('售后单号。') }),
+  description: '查詢售後申請的審核、退款或退貨進度。',
+  inputSchema: z.object({ service_no: z.string().describe('售後單號。') }),
   outputSchema: toolResultSchema,
   execute: async (context, { abortSignal }) =>
     callBackend(`/api/after-sales/${encodeURIComponent(context.service_no)}`, {}, abortSignal),
@@ -60,11 +60,11 @@ export const queryAfterSalesTool = createTool({
 
 export const createAfterSalesRequestTool = createTool({
   id: 'create_after_sales_request',
-  description: '仅在用户明确确认后创建退款、退货或换货申请。',
+  description: '僅在使用者明確確認後建立退款、退貨或換貨申請。',
   inputSchema: z.object({
-    order_no: z.string().describe('用户本人订单号。'),
-    request_type: z.enum(['refund_only', 'return_refund', 'exchange']).describe('售后类型。'),
-    reason: z.string().describe('用户确认的申请原因。'),
+    order_no: z.string().describe('使用者本人的訂單編號。'),
+    request_type: z.enum(['refund_only', 'return_refund', 'exchange']).describe('售後類型。'),
+    reason: z.string().describe('使用者確認的申請原因。'),
   }),
   outputSchema: toolResultSchema,
   execute: async (context, { abortSignal }) =>
@@ -73,10 +73,10 @@ export const createAfterSalesRequestTool = createTool({
 
 export const cancelOrderTool = createTool({
   id: 'cancel_order',
-  description: '仅在用户明确确认后取消尚可取消的订单。',
+  description: '僅在使用者明確確認後取消仍可取消的訂單。',
   inputSchema: z.object({
-    order_no: z.string().describe('用户本人订单号。'),
-    confirmed: z.literal(true).describe('用户是否已经明确确认取消。'),
+    order_no: z.string().describe('使用者本人的訂單編號。'),
+    confirmed: z.literal(true).describe('使用者是否已明確確認取消。'),
   }),
   outputSchema: toolResultSchema,
   execute: async (context, { abortSignal }) =>
@@ -89,10 +89,10 @@ export const cancelOrderTool = createTool({
 
 export const transferToHumanTool = createTool({
   id: 'transfer_to_human',
-  description: '创建人工客服转接会话。',
+  description: '建立專人客服轉接會話。',
   inputSchema: z.object({
-    reason: z.string().describe('转人工原因摘要。'),
-    urgency: z.enum(['normal', 'urgent']).describe('紧急程度。'),
+    reason: z.string().describe('轉接專人客服的原因摘要。'),
+    urgency: z.enum(['normal', 'urgent']).describe('緊急程度。'),
   }),
   outputSchema: toolResultSchema,
   execute: async (context, { abortSignal }) =>

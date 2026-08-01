@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-  <title id="title">Qwen3-8B 智能客服 QLoRA 模型训练架构图</title>
-  <desc id="desc">从客服业务素材、训练数据、LLaMA-Factory、Qwen3-8B 基座模型，到 QLoRA 微调、LoRA Adapter、本地推理服务和 Mastra Agent 的训练与集成链路。</desc>
+  <title id="title">Qwen3-32B 智能客服 FSDP QLoRA 模型训练架构图</title>
+  <desc id="desc">从客服业务素材、训练数据、LLaMA-Factory、Qwen3-32B 基座模型，到双卡 FSDP QLoRA 微调、LoRA Adapter、推理服务和 Mastra Agent 的训练与集成链路。</desc>
 
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -138,7 +138,7 @@
   </g>
 
   <g transform="translate(0, 0)">
-    <text x="80" y="72" class="title">Qwen3-8B 智能客服 QLoRA 模型训练架构图</text>
+    <text x="80" y="72" class="title">Qwen3-32B 智能客服 FSDP QLoRA 模型训练架构图</text>
     <text x="82" y="108" class="subtitle">从业务知识与工具样本出发，经过 LLaMA-Factory 微调，再接入本地 HTTP API 与 Mastra Agent。</text>
   </g>
 
@@ -170,8 +170,8 @@
     <path d="M212 66 C232 82 276 84 293 66" fill="none" class="thin-ink"/>
     <text x="28" y="48" class="card-title">训练数据</text>
     <text x="30" y="91" class="card-line">data/customer_service</text>
-    <text x="30" y="125" class="card-line">train 128</text>
-    <text x="30" y="159" class="card-line">validation 32</text>
+    <text x="30" y="125" class="card-line">train 2048</text>
+    <text x="30" y="159" class="card-line">validation 256</text>
     <text x="30" y="193" class="card-line">ShareGPT 工具调用格式</text>
     <text x="30" y="222" class="small">human → function_call → observation → gpt</text>
   </g>
@@ -192,8 +192,8 @@
     <path d="M222 69 L256 33 L290 69 L276 120 L236 120 Z" fill="#8fd2e3" class="thin-ink"/>
     <path d="M256 33 L256 120 M222 69 L290 69" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
     <text x="28" y="48" class="card-title">基座模型</text>
-    <text x="30" y="92" class="card-line">Qwen/Qwen3-8B</text>
-    <text x="30" y="126" class="card-line">models/Qwen3-8B</text>
+    <text x="30" y="92" class="card-line">Qwen/Qwen3-32B</text>
+    <text x="30" y="126" class="card-line">HF cache on cloud storage</text>
     <text x="30" y="160" class="card-line">4-bit 加载验证</text>
     <text x="30" y="194" class="card-line">中文客服能力底座</text>
   </g>
@@ -220,7 +220,7 @@
     <text x="30" y="126" class="card-line">adapter_model.safetensors</text>
     <text x="30" y="160" class="card-line">约 166.6 MiB</text>
     <text x="30" y="194" class="card-line">eval loss 1.3052</text>
-    <text x="30" y="222" class="small">outputs/qwen3-8b/customer-service/qlora</text>
+    <text x="30" y="222" class="small">outputs/qwen3-32b/customer-service/qlora</text>
   </g>
 
   <g transform="translate(820 530)" filter="url(#softShadow)">
@@ -249,7 +249,7 @@
 
   <g opacity="0.95">
     <path d="M238 820 C514 803 839 802 1160 821 C1245 826 1325 825 1392 818 C1410 849 1408 872 1388 888 C1079 872 699 873 221 889 C203 868 204 838 238 820 Z" fill="#ffe9a6" class="ink" filter="url(#softShadow)"/>
-    <text x="300" y="862" class="note">注意：训练产物是 LoRA Adapter，推理时需要「Qwen3-8B 基座模型 + Adapter」一起加载，Adapter 不能单独运行。</text>
+    <text x="300" y="862" class="note">注意：训练产物是 LoRA Adapter，推理时需要「Qwen3-32B 基座模型 + Adapter」一起加载，Adapter 不能单独运行。</text>
   </g>
 
   <g opacity="0.88">

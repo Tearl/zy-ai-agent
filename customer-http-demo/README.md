@@ -1,11 +1,13 @@
 # 本地 QLoRA OpenAI-compatible API
 
+> 📖 完整系统架构、所有服务端口与启动清单见 [../docs/SYSTEM_RUNBOOK.md](../docs/SYSTEM_RUNBOOK.md)。
+
 本目录通过 LLaMA-Factory 加载：
 
-- 基座模型：`models/Qwen3-8B`
-- LoRA adapter：`customer-service-qlora/outputs/qwen3-8b/customer-service/qlora`
+- 基座模型：`Qwen/Qwen3-32B`
+- LoRA adapter：`customer-service-qlora/outputs/qwen3-32b/customer-service/qlora`
 - API：`http://127.0.0.1:8000/v1`
-- 模型 ID：`customer-service-qwen3-8b-qlora`
+- 模型 ID：`customer-service-qwen3-32b-qlora`
 
 启动：
 

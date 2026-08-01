@@ -48,6 +48,6 @@ await executeTool('cancel_order', cancelOrderTool, {
   confirmed: true,
 });
 await executeTool('transfer_to_human', transferToHumanTool, {
-  reason: '用户明确要求转人工客服',
+  reason: '使用者明確要求轉接專人客服',
   urgency: 'normal',
 });

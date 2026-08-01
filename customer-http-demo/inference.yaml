@@ -1,6 +1,6 @@
 ### model
-model_name_or_path: models/Qwen3-8B
-adapter_name_or_path: customer-service-qlora/outputs/qwen3-8b/customer-service/qlora
+model_name_or_path: Qwen/Qwen3-32B
+adapter_name_or_path: customer-service-qlora/outputs/qwen3-32b/customer-service/qlora
 template: qwen3_nothink
 finetuning_type: lora
 trust_remote_code: true

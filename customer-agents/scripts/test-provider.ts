@@ -8,7 +8,7 @@ console.log(`Checking QLoRA API: ${qloraConfig.baseURL}`);
 const health = await checkQloraHealth();
 console.log('QLoRA models:', JSON.stringify(health));
 
-const result = await customerServiceAgent.generate('你好，请介绍一下你能帮我做什么。', {
+const result = await customerServiceAgent.generate('嗨，請介紹一下你可以幫我處理什麼。', {
   maxSteps: 1,
 });
 

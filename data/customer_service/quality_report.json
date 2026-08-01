@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": {
+    "unique_ids": true,
+    "unique_conversations": true,
+    "valid_sharegpt_roles": true,
+    "valid_tool_json": true,
+    "matched_tool_calls_and_results": true,
+    "mutation_requires_confirmation": true,
+    "train_validation_prompt_overlap": 0,
+    "taiwan_traditional_output": true,
+    "no_hostile_persona_phrases": true,
+    "single_persona_prefix_per_reply": true,
+    "serious_scenarios_disable_sass": true
+  },
+  "train_samples": 2048,
+  "validation_samples": 256,
+  "generator_seed": 20260731
+}

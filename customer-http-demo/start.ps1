@@ -13,7 +13,7 @@ New-Item -ItemType Directory -Force -Path $cacheDir,$logDir,(Join-Path $cacheDir
 
 $env:API_HOST = if ($env:API_HOST) { $env:API_HOST } else { '127.0.0.1' }
 $env:API_PORT = if ($env:API_PORT) { $env:API_PORT } else { '8000' }
-$env:API_MODEL_NAME = if ($env:API_MODEL_NAME) { $env:API_MODEL_NAME } else { 'customer-service-qwen3-8b-qlora' }
+$env:API_MODEL_NAME = if ($env:API_MODEL_NAME) { $env:API_MODEL_NAME } else { 'customer-service-qwen3-32b-qlora' }
 $env:API_KEY = if ($env:API_KEY) { $env:API_KEY } else { 'local' }
 $env:PYTHONUTF8 = '1'
 $env:HF_HUB_OFFLINE = '1'

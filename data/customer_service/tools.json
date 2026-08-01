@@ -3,13 +3,13 @@
         "type":  "function",
         "function":  {
                          "name":  "query_order",
-                         "description":  "根据订单号查询当前订单状态、商品摘要和可执行操作。",
+                         "description":  "依據訂單編號查詢目前訂單狀態、商品摘要與可執行操作。",
                          "parameters":  {
                                             "type":  "object",
                                             "properties":  {
                                                                "order_no":  {
                                                                                 "type":  "string",
-                                                                                "description":  "用户本人订单号。"
+                                                                                "description":  "使用者本人的訂單編號。"
                                                                             }
                                                            },
                                             "required":  [
@@ -23,13 +23,13 @@
         "type":  "function",
         "function":  {
                          "name":  "query_logistics",
-                         "description":  "根据订单号查询承运商、物流节点和预计送达时间。",
+                         "description":  "依據訂單編號查詢物流業者、配送節點與預計送達時間。",
                          "parameters":  {
                                             "type":  "object",
                                             "properties":  {
                                                                "order_no":  {
                                                                                 "type":  "string",
-                                                                                "description":  "用户本人订单号。"
+                                                                                "description":  "使用者本人的訂單編號。"
                                                                             }
                                                            },
                                             "required":  [
@@ -43,17 +43,17 @@
         "type":  "function",
         "function":  {
                          "name":  "query_inventory",
-                         "description":  "查询指定 SKU 在指定地区的实时可售库存。",
+                         "description":  "查詢指定 SKU 在指定地區的即時可售庫存。",
                          "parameters":  {
                                             "type":  "object",
                                             "properties":  {
                                                                "region":  {
                                                                               "type":  "string",
-                                                                              "description":  "收货省市。"
+                                                                              "description":  "收件縣市。"
                                                                           },
                                                                "sku_id":  {
                                                                               "type":  "string",
-                                                                              "description":  "商品 SKU 标识。"
+                                                                              "description":  "商品 SKU 識別碼。"
                                                                           }
                                                            },
                                             "required":  [
@@ -68,13 +68,13 @@
         "type":  "function",
         "function":  {
                          "name":  "query_after_sales",
-                         "description":  "查询售后申请的审核、退款或退货进度。",
+                         "description":  "查詢售後申請的審核、退款或退貨進度。",
                          "parameters":  {
                                             "type":  "object",
                                             "properties":  {
                                                                "service_no":  {
                                                                                   "type":  "string",
-                                                                                  "description":  "售后单号。"
+                                                                                  "description":  "售後單號。"
                                                                               }
                                                            },
                                             "required":  [
@@ -88,13 +88,13 @@
         "type":  "function",
         "function":  {
                          "name":  "create_after_sales_request",
-                         "description":  "在用户明确确认后创建退款、退货或换货申请。",
+                         "description":  "僅在使用者明確確認後建立退款、退貨或換貨申請。",
                          "parameters":  {
                                             "type":  "object",
                                             "properties":  {
                                                                "order_no":  {
                                                                                 "type":  "string",
-                                                                                "description":  "用户本人订单号。"
+                                                                                "description":  "使用者本人的訂單編號。"
                                                                             },
                                                                "request_type":  {
                                                                                     "type":  "string",
@@ -103,11 +103,11 @@
                                                                                                  "return_refund",
                                                                                                  "exchange"
                                                                                              ],
-                                                                                    "description":  "售后类型。"
+                                                                                    "description":  "售後類型。"
                                                                                 },
                                                                "reason":  {
                                                                               "type":  "string",
-                                                                              "description":  "用户确认的申请原因。"
+                                                                              "description":  "使用者確認的申請原因。"
                                                                           }
                                                            },
                                             "required":  [
@@ -123,18 +123,18 @@
         "type":  "function",
         "function":  {
                          "name":  "cancel_order",
-                         "description":  "在用户明确确认后取消尚可取消的订单。",
+                         "description":  "僅在使用者明確確認後取消仍可取消的訂單。",
                          "parameters":  {
                                             "type":  "object",
                                             "properties":  {
                                                                "confirmed":  {
                                                                                  "type":  "boolean",
                                                                                  "const":  true,
-                                                                                 "description":  "用户是否已经明确确认取消。"
+                                                                                 "description":  "使用者是否已明確確認取消。"
                                                                              },
                                                                "order_no":  {
                                                                                 "type":  "string",
-                                                                                "description":  "用户本人订单号。"
+                                                                                "description":  "使用者本人的訂單編號。"
                                                                             }
                                                            },
                                             "required":  [
@@ -149,13 +149,13 @@
         "type":  "function",
         "function":  {
                          "name":  "transfer_to_human",
-                         "description":  "创建人工客服转接会话。",
+                         "description":  "建立專人客服轉接會話。",
                          "parameters":  {
                                             "type":  "object",
                                             "properties":  {
                                                                "reason":  {
                                                                               "type":  "string",
-                                                                              "description":  "转人工原因摘要。"
+                                                                              "description":  "轉接專人客服的原因摘要。"
                                                                           },
                                                                "urgency":  {
                                                                                "type":  "string",
@@ -163,7 +163,7 @@
                                                                                             "normal",
                                                                                             "urgent"
                                                                                         ],
-                                                                               "description":  "紧急程度。"
+                                                                               "description":  "緊急程度。"
                                                                            }
                                                            },
                                             "required":  [

@@ -1,5 +1,8 @@
 # Customer Service Mastra Agent
 
+> 📖 完整系统架构、所有服务端口与启动清单见 [../docs/SYSTEM_RUNBOOK.md](../docs/SYSTEM_RUNBOOK.md)。
+> RAG 测试用例见 [RAG_TEST_CASES.md](RAG_TEST_CASES.md)。
+
 ## 安装依赖
 
 请先安装 Node.js，然后在本目录运行：
@@ -8,7 +11,7 @@
 npm ci
 ```
 
-该项目使用 Mastra 构建中文电商客服 Agent，并通过 OpenAI-compatible provider 调用 `customer-http-demo` 中的本地 Qwen3-8B QLoRA 服务。
+該專案使用 Mastra 建立 AI 客服「小語」，並透過 OpenAI-compatible provider 呼叫 `customer-http-demo` 中的 Qwen3-32B FSDP QLoRA 服務。小語預設使用台灣繁體中文，語氣溫柔但有一點機車；可以吐槽流程，不能攻擊使用者。
 
 ## 调用链
 
@@ -16,7 +19,7 @@ npm ci
 前端/HTTP 客户端
     -> Mastra :4111/custom/customer-service/chat
         -> customer-http-demo :8000/v1/chat/completions
-            -> Qwen3-8B + 客服 LoRA adapter
+            -> Qwen3-32B + 客服 LoRA adapter
         -> 7 个 Mastra Tools
             -> Mock FastAPI :8010
 ```
@@ -83,7 +86,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\customer-agents\test-h
 请求示例：
 
 ```powershell
-$body = @{ message = '你好，请问你能做什么？' } | ConvertTo-Json
+$body = @{ message = '嗨，請問你可以幫我做什麼？' } | ConvertTo-Json
 
 Invoke-RestMethod `
   -Method Post `
@@ -98,7 +101,7 @@ Invoke-RestMethod `
 
 ```dotenv
 QLORA_BASE_URL=http://127.0.0.1:8000/v1
-QLORA_MODEL=customer-service-qwen3-8b-qlora
+QLORA_MODEL=customer-service-qwen3-32b-qlora
 QLORA_API_KEY=local
 LOGISTICS_API_BASE_URL=http://127.0.0.1:8010
 PORT=4111
@@ -107,9 +110,9 @@ PORT=4111
 如果后续用 Docker Compose，可将 `QLORA_BASE_URL` 改为 `http://customer-http-demo:8000/v1`。
 Mock 后台对应将 `LOGISTICS_API_BASE_URL` 改为 `http://customer-logistics-api:8010`。
 
-## 训练数据覆盖说明
+## 訓練資料覆蓋說明
 
-当前 QLoRA 训练集实际包含 `query_order`、`query_logistics`、`query_inventory`、`query_after_sales` 和 `create_after_sales_request` 的调用样本。`cancel_order` 与 `transfer_to_human` 已完成接口和 Tool 实现，但训练集中只有工具声明、没有实际调用样本；正式使用前建议补充这两类训练数据并再次微调。
+目前 QLoRA 訓練集已涵蓋全部七個工具，包含訂單、物流、庫存、售後查詢、建立售後申請、確認取消訂單及轉接專人客服，也包含工具失敗、缺少參數、越權要求和平行查詢。機車人設只套用在自然語言回覆，工具名稱與 JSON 參數維持嚴格格式。
 
 ## 构建检查
 

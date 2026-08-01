@@ -11,13 +11,16 @@
     "test:provider": "tsx scripts/test-provider.ts",
     "test:tools": "tsx scripts/test-tools.ts",
     "test:agent-tools": "tsx scripts/test-agent-tools.ts",
-    "test:http": "tsx scripts/test-http.ts"
+    "test:http": "tsx scripts/test-http.ts",
+    "ingest:repair": "tsx scripts/ingest-repair-docs.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "latest",
     "@mastra/core": "latest",
     "@mastra/libsql": "^1.16.0",
     "@mastra/memory": "^1.23.0",
+    "@mastra/qdrant": "latest",
+    "@mastra/rag": "latest",
     "zod": "latest"
   },
   "devDependencies": {
